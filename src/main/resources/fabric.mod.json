@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "portalroundtrip",
+  "version": "1.0.0",
+  "name": "PortalRoundtrip",
+  "environment": "client",
+  "authors": [
+    "PlutoClient"
+  ],
+  "license": "MIT",
+  "description": "Model Minecraft Java portal networks in both directions. Compare nearest exits, diagnose one-way routes and preview a move before rebuilding.",
+  "contact": {
+    "sources": "https://github.com/PlutoClient/PortalRoundtrip",
+    "issues": "https://github.com/PlutoClient/PortalRoundtrip/issues"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.plutoclient.portalroundtrip.Client"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": ">=0.116.5",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

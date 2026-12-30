@@ -1,38 +1,44 @@
-# PortalRoundtrip
+# PortalRoundtrip · Fabric
 
-Model Minecraft Java portal networks in both directions. Compare nearest exits, diagnose one-way routes and preview a move before rebuilding.
+**[Download PortalRoundtrip-1.0.0+mc1.21.1.jar](https://github.com/PlutoClient/PortalRoundtrip/raw/refs/heads/main/downloads/PortalRoundtrip-1.0.0+mc1.21.1.jar)** · [Report a bug](https://github.com/PlutoClient/PortalRoundtrip/issues) · [Original browser edition](BROWSER.md)
 
-**[Download the ZIP](https://github.com/PlutoClient/PortalRoundtrip/archive/refs/heads/main.zip)** · [Report a problem](https://github.com/PlutoClient/PortalRoundtrip/issues)
+Client-side mod for **Minecraft Java Edition 1.21.1**, Java 21. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.16.14 or newer, then place this JAR and [Fabric API 0.116.5 for 1.21.1](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.116.5+1.21.1/fabric-api-0.116.5+1.21.1.jar) in your instance's `mods` directory. Launch the Fabric profile. No installation on the server is needed.
 
-Extract the entire folder, then open **index.html** in a current desktop Chrome, Edge or Firefox. Keep **engine.js** beside it. The demo loads automatically. No server, game installation, sign-in or network connection is required. This is a companion tool, so it stays outside your mods folder.
+In a world, type **`/portalroundtrip`** in chat or assign **Open PortalRoundtrip** in Options → Controls → Key Binds → Miscellaneous. The shortcut starts unbound. The slash command is registered on the client. Use the wheel or arrow buttons to scroll. **Folder** opens the local `portalroundtrip/` directory under the instance root, where exports are written with unique filenames.
 
-## Diagnose a one-way portal
+![PortalRoundtrip screen in Minecraft Java 1.21.1](preview.png)
 
-Use a unique label for each frame followed by O (Overworld) or N (Nether), X, Y and Z. Enter integer coordinates of one portal block. One point represents the whole frame.
+## Using the mod
+
+Check whether a trip through a Nether portal will return to your starting point. This is a planning tool for manually entered points.
+
+1. Click **Here** to fill in your current block position in the Nether or Overworld. Edit the name and press **Add / set**. A new name replaces the initial demo. Or drop a plain text list into Minecraft with one point per line.
+2. Click a route to inspect it. The map centers on the scaled destination and highlights a unique closest exit in green. Hover candidates for distance. Change coordinates under the same name and use **Preview** before applying. **Undo** restores the previous edit.
+3. **Save** writes a reusable text list and commented route report. Drop the saved file to reload. The list stays in memory across world changes. Save separate lists for different worlds.
 
 ```text
-Base,O,0,64,0
-Farm,O,80,64,0
-Hub,N,0,64,0
+Home,O,0,72,0
+Farm,O,80,72,0
+Hub,N,0,72,0
 Roof,N,10,120,0
 ```
 
-Choose **Check routes**. In the example, Farm sends you to Hub but Hub takes you to Base. Select Roof and preview moving it to Y 64. Review which routes change before applying the edit. Copy the updated input list to save it. Applying a move only edits the text in the page and normalizes it, dropping comment lines. CSV exports the last checked route report.
+In the example, change Roof to Y 72 and preview the difference. The model scales X and Z by eight, floors division, searches ±16 blocks in the Nether or ±128 in the Overworld, and compares squared 3D distances. Equal distances are flagged. One point represents each frame. Actual entry positions, frame dimensions, borders and custom server behavior can change results. Limit 250 portals.
 
-The Java model scales X and Z by 8 or floors the division by 8. It considers points within a square of ±16 blocks in the Nether or ±128 in the Overworld, then ranks by squared 3D distance. Equal distances are flagged instead of guessing. Limit of 250 points.
+## Verification and development
 
-This is an estimate for existing portals. Actual entity position, individual portal blocks, server rules, world borders and generation can differ. No world inspection or editing.
+SHA-256 of the prebuilt mod:
 
-[Portal mechanics reference](https://minecraft.wiki/w/Nether_portal#Portal_linkage_between_Overworld_and_Nether)
-
-## Development
-
-The calculations live in `engine.js`. The page contains the interface and local export logic. Run the tests with Node.js 22 or newer from the extracted folder.
-
-```sh
-node --test test.cjs
+```text
+1388a67ff72417c36e5d40de96ce7dd0fe2e3cb34f4c9a83aa9d69eb1877f5c8
 ```
 
-When reporting a bug, include your browser, the steps and a small synthetic example. Keep private world data and third-party assets out of issues. Pull requests with a regression test are welcome.
+The published JAR was compiled with Java 21 and remapped from Yarn names to Fabric intermediary with Tiny Remapper. The repository also includes a Loom build for development. With JDK 21 and Gradle 8.12, run `gradle build` for the remapped JAR under `build/libs` and `gradle runClient` for a development client. Use the regular JAR, not the sources archive.
 
-MIT licensed. Independent project, unaffiliated with Mojang or Microsoft.
+Run the Java checks independently from the repository root with a JDK:
+```sh
+javac -encoding UTF-8 -d build/checks src/main/java/dev/plutoclient/portalroundtrip/Core.java src/test/java/dev/plutoclient/portalroundtrip/Checks.java
+java -ea -cp build/checks dev.plutoclient.portalroundtrip.Checks
+```
+
+This independent community mod is MIT licensed. It is not affiliated with Mojang or Microsoft. Keep private world data and third-party assets out of bug reports.
